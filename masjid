@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamia Ghousia Taleem-ul-Quran Sathra</title>
+  <style>
+    /* === BASE VARIABLES & RESET === */
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #0a3622;
+      --accent: #d4af37;
+      --accent-hover: #b8962e;
+      --bg: #f8f9f7;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 64px max(20px, calc(50% - 580px));
+    }
+
+    .sec-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .sec-title h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .sec-title p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #111;
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* === HEADER & NAVBAR === */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px max(16px, calc(50% - 600px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #lang {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 56px max(20px, calc(50% - 580px));
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero .eyebrow {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.2vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #e5e7eb;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Timetable / Notice Board in Hero */
+    .board {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 20px;
+      border-top: 5px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .board h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.95rem;
+    }
+
+    .time-row:last-child {
+      border-bottom: none;
+    }
+
+    .time-row strong {
+      color: var(--primary);
+    }
+
+    /* === FEATURES BAR === */
+    .feats {
+      background: var(--surface);
+      margin: -28px max(20px, calc(50% - 560px)) 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .feat-item {
+      text-align: center;
+      padding: 8px;
+      border-inline-end: 1px solid var(--border);
+    }
+
+    .feat-item:last-child {
+      border-inline-end: none;
+    }
+
+    .feat-item b {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .feat-item span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* === CARDS GRID (COURSES & TEAM) === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(15, 81, 50, 0.1);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* === EVENTS === */
+    .event {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-inline-start: 5px solid var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .event-date {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .event-date b {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    /* === ADMISSION FORM === */
+    .form-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* === DONATION MODAL === */
+    dialog {
+      border: none;
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 440px;
+      width: 92vw;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    /* === FLOATING BUTTONS === */
+    .fab-group {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+
+    .fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      color: #fff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    #wafab {
+      background: #25d366;
+    }
+
+    #topfab {
+      background: var(--primary);
+      display: none;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: var(--primary-dark);
+      color: #e5e7eb;
+      padding: 36px max(20px, calc(50% - 580px));
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer p {
+      margin-top: 6px;
+      color: #9ca3af;
+    }
+
+    /* === RESPONSIVE MEDIA QUERIES === */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .feats {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 16px;
+      }
+      .feat-item {
+        border-inline-end: none;
+      }
+      .event {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      nav.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      form {
+        grid-template-columns: 1fr;
+      }
+      .row .btn {
+        width: calc(50% - 5px);
+      }
+      section {
+        padding: 44px 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .row .btn {
+        width: 100%;
+      }
+      .logo span {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#home" class="logo">
+      <div class="logo-badge">☪</div>
+      <span data-en="Jamia Ghousia Sathra" data-ur="جامعہ غوثیہ ستھرہ">Jamia Ghousia Sathra</span>
+    </a>
+
+    <nav id="navbar">
+      <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+      <a href="#courses" data-en="Courses" data-ur="کورسز">Courses</a>
+      <a href="#events" data-en="Events" data-ur="پروگرام">Events</a>
+      <a href="#admission" data-en="Admission" data-ur="داخلہ">Admission</a>
+      <a href="#contact" data-en="Contact" data-ur="رابطہ">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="lang" type="button">اردو</button>
+      <button class="btn btn-accent" id="donateOpen" type="button" data-en="Donate" data-ur="تعاون">Donate</button>
+      <button class="menu-toggle" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div>
+      <span class="eyebrow" data-en="Welcome to" data-ur="خوش آمدید">Welcome to</span>
+      <h1 data-en="Jamia Ghousia Taleem-ul-Quran Sathra" data-ur="جامعہ غوثیہ تعلیم القرآن ستھرہ">
+        Jamia Ghousia Taleem-ul-Quran Sathra
+      </h1>
+      <p data-en="Dedicated to Quranic education, Tajweed, Hifz, and Islamic character building in a peaceful and disciplined environment."
+         data-ur="قرآن پاک کی تعلیم، تجوید، حفظ اور اسلامی اخلاقی تربیت کا ایک پرسکون اور معیاری مرکز۔">
+        Dedicated to Quranic education, Tajweed, Hifz, and Islamic character building in a peaceful and disciplined environment.
+      </p>
+      <div class="row">
+        <a href="#admission" class="btn btn-accent" data-en="Apply for Admission" data-ur="داخلہ فارم">Apply for Admission</a>
+        <a href="#courses" class="btn btn-outline" style="color:#fff;border-color:#fff;" data-en="Explore Courses" data-ur="کورسز دیکھیں">Explore Courses</a>
+      </div>
+    </div>
+
+    <div class="board">
+      <h3>
+        <span data-en="Daily Prayer & Class Timings" data-ur="نماز اور کلاس اوقات">Daily Prayer & Class Timings</span>
+        <span id="liveClock" style="font-size:0.85rem;color:var(--muted);">--:--</span>
+      </h3>
+      <div class="time-row"><span>Fajr / Morning Nazra</span><strong>05:30 AM</strong></div>
+      <div class="time-row"><span>Hifz Session</span><strong>08:00 AM</strong></div>
+      <div class="time-row"><span>Zuhr</span><strong>01:15 PM</strong></div>
+      <div class="time-row"><span>Asr</span><strong>04:30 PM</strong></div>
+      <div class="time-row"><span>Maghrib</span><strong>05:45 PM</strong></div>
+      <div class="time-row"><span>Isha</span><strong>07:30 PM</strong></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="feats">
+    <div class="feat-item"><b>200+</b><span data-en="Students" data-ur="طلبہ">Students</span></div>
+    <div class="feat-item"><b>12+</b><span data-en="Qualified Teachers" data-ur="اساتذہ کرام">Qualified Teachers</span></div>
+    <div class="feat-item"><b>5+</b><span data-en="Islamic Courses" data-ur="کورسز">Islamic Courses</span></div>
+    <div class="feat-item"><b>100%</b><span data-en="Character Focus" data-ur="تربیت">Character Focus</span></div>
+  </div>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="sec-title">
+      <h2 data-en="Our Courses" data-ur="ہمارے کورسز">Our Courses</h2>
+      <p data-en="Structured programs designed for beginners to advanced students."
+         data-ur="ابتدائی سے اعلیٰ سطح تک کے طلبہ کے لیے منظم تعلیمی پروگرام۔">
+        Structured programs designed for beginners to advanced students.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">📖</div>
+        <h3 data-en="Nazra & Tajweed" data-ur="ناظرہ و تجوید">Nazra & Tajweed</h3>
+        <p data-en="Correct pronunciation (Makharij) and fluent recitation of the Holy Quran."
+           data-ur="مخارج اور قواعد کے ساتھ قرآن پاک کی درست اور روانی سے تلاوت۔">
+          Correct pronunciation (Makharij) and fluent recitation of the Holy Quran.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3 data-en="Hifz-ul-Quran" data-ur="حفظ القرآن">Hifz-ul-Quran</h3>
+        <p data-en="Complete memorization of the Quran with daily revision (Sabqi & Manzil)."
+           data-ur="روزانہ سبق، سبقی اور منزل کے مضبوط نظام کے ساتھ مکمل حفظ القرآن۔">
+          Complete memorization of the Quran with daily revision (Sabqi & Manzil).
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕌</div>
+        <h3 data-en="Dars-e-Nizami (Basics)" data-ur="درس نظامی (ابتدائی)">Dars-e-Nizami (Basics)</h3>
+        <p data-en="Foundational Arabic grammar, Fiqh, Hadith, and Islamic manners."
+           data-ur="بنیادی عربی گرامر، فقہ، حدیث اور اسلامی آداب کی تعلیم۔">
+          Foundational Arabic grammar, Fiqh, Hadith, and Islamic manners.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" style="background: var(--surface);">
+    <div class="sec-title">
+      <h2 data-en="Upcoming Events" data-ur="آنے والے پروگرام">Upcoming Events</h2>
+    </div>
+
+    <div class="event">
+      <div class="event-date"><b>15</b><span>Jan</span></div>
+      <div style="flex:1;">
+        <h3>Annual Jalsa & Dastar-e-Fazeelat</h3>
+        <p style="color:var(--muted);">Celebrating students who completed Hifz-ul-Quran this year.</p>
+      </div>
+      <a href="#admission" class="btn btn-primary">Register</a>
+    </div>
+
+    <div class="event">
+      <div class="event-date"><b>01</b><span>Feb</span></div>
+      <div style="flex:1;">
+        <h3>New Admission Session Open</h3>
+        <p style="color:var(--muted);">Enrollments open for Nazra, Tajweed, and Hifz classes.</p>
+      </div>
+      <a href="#admission" class="btn btn-outline">Apply Now</a>
+    </div>
+  </section>
+
+  <!-- ADMISSION FORM -->
+  <section id="admission">
+    <div class="sec-title">
+      <h2 data-en="Online Admission Form" data-ur="آن لائن داخلہ فارم">Online Admission Form</h2>
+      <p data-en="Submit student details below. We will contact you shortly."
+         data-ur="طالب علم کی تفصیلات نیچے درج کریں، ہم جلد رابطہ کریں گے۔">
+        Submit student details below. We will contact you shortly.
+      </p>
+    </div>
+
+    <div class="form-wrap">
+      <form id="admForm">
+        <div class="field">
+          <label for="sname" data-en="Student Name" data-ur="طالب علم کا نام">Student Name *</label>
+          <input type="text" id="sname" required placeholder="e.g. Muhammad Ali" />
+        </div>
+        <div class="field">
+          <label for="fname" data-en="Father's Name" data-ur="والد کا نام">Father's Name *</label>
+          <input type="text" id="fname" required placeholder="e.g. Abdul Rahman" />
+        </div>
+        <div class="field">
+          <label for="phone" data-en="Phone / WhatsApp" data-ur="فون / واٹس ایپ">Phone / WhatsApp *</label>
+          <input type="tel" id="phone" required placeholder="+91 98765 43210" />
+        </div>
+        <div class="field">
+          <label for="course" data-en="Select Course" data-ur="کورس منتخب کریں">Select Course *</label>
+          <select id="course" required>
+            <option value="Nazra & Tajweed">Nazra & Tajweed</option>
+            <option value="Hifz-ul-Quran">Hifz-ul-Quran</option>
+            <option value="Dars-e-Nizami (Basics)">Dars-e-Nizami (Basics)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="msg" data-en="Address / Notes" data-ur="پتہ / نوٹس">Address / Notes</label>
+          <textarea id="msg" rows="3" placeholder="Village / City and any questions..."></textarea>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-en="Submit Application" data-ur="درخواست جمع کریں">
+            Submit Application
+          </button>
+        </div>
+      </form>
+      <p id="formStatus" style="margin-top:12px;text-align:center;font-weight:600;color:var(--primary);"></p>
+    </div>
+  </section>
+
+  <!-- DONATE MODAL -->
+  <dialog id="donateModal">
+    <h3 style="color:var(--primary);margin-bottom:10px;">Support the Madrasa</h3>
+    <p style="color:var(--muted);font-size:0.95rem;margin-bottom:16px;">
+      Your Sadaqah and donations help provide free Quranic education, books, and meals for students.
+    </p>
+    <div style="background:var(--bg);padding:12px;border-radius:8px;font-size:0.9rem;margin-bottom:16px;">
+      <strong>Bank Transfer / UPI:</strong><br />
+      Account Name: Jamia Ghousia Taleem-ul-Quran<br />
+      UPI ID: <code>jamia@upi</code>
+    </div>
+    <button class="btn btn-primary" id="donateClose" type="button" style="width:100%;">Close</button>
+  </dialog>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="fab-group">
+    <button id="topfab" class="fab" type="button" aria-label="Back to top">↑</button>
+    <a id="wafab" class="fab" href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <strong>Jamia Ghousia Taleem-ul-Quran Sathra</strong>
+    <p>© <span id="year"></span> All Rights Reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navbar = document.getElementById("navbar");
+    menuBtn.addEventListener("click", () => {
+      navbar.classList.toggle("open");
+    });
+    navbar.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navbar.classList.remove("open"));
+    });
+
+    // 2. Language Toggle (English <-> Urdu)
+    const langBtn = document.getElementById("lang");
+    let isUrdu = false;
+    langBtn.addEventListener("click", () => {
+      isUrdu = !isUrdu;
+      document.documentElement.dir = isUrdu ? "rtl" : "ltr";
+      document.documentElement.lang = isUrdu ? "ur" : "en";
+      langBtn.textContent = isUrdu ? "English" : "اردو";
+      document.querySelectorAll("[data-en][data-ur]").forEach(el => {
+        el.textContent = isUrdu ? el.getAttribute("data-ur") : el.getAttribute("data-en");
+      });
+    });
+
+    // 3. Live Clock in Timetable Board
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 4. Footer Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 5. Donate Modal
+    const donateModal = document.getElementById("donateModal");
+    document.getElementById("donateOpen").addEventListener("click", () => donateModal.showModal());
+    document.getElementById("donateClose").addEventListener("click", () => donateModal.close());
+
+    // 6. Admission Form Submission
+    document.getElementById("admForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const sname = document.getElementById("sname").value.trim();
+      const course = document.getElementById("course").value;
+      const status = document.getElementById("formStatus");
+      status.textContent = `JazakAllah! ${sname}'s application for ${course} has been received.`;
+      this.reset();
+    });
+
+    // 7. Back to Top Button
+    const topFab = document.getElementById("topfab");
+    window.addEventListener("scroll", () => {
+      topFab.style.display = window.scrollY > 300 ? "grid" : "none";
+    });
+    topFab.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
