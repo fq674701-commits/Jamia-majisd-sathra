@@ -182,7 +182,34 @@ header #live{margin-inline-start:auto;padding:5px 9px;flex:none}header #dtop{mar
 #qrbox{width:min(330px,92vw);text-align:center}#qrbox h3{color:#ffd978;clear:both}#qrbox .qx{display:block;margin-inline-start:auto;padding:6px 14px}.qcode{width:224px;min-height:224px;margin:12px auto;padding:12px;background:#fff;color:#07291f;border-radius:12px;display:grid;place-items:center}.qcode img,.qcode canvas{max-width:200px}#qrbox .qgo{width:100%}
 #totop{position:fixed;left:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;padding:0;border-radius:50%;font-size:1.4rem;box-shadow:0 6px 16px #0006}#totop[hidden]{display:none}
 .qid{font-weight:600;overflow-wrap:anywhere;margin-bottom:10px}
+.hero .photo{display:flex;flex-direction:column;overflow:hidden}
+.hero .photo .main{position:relative;inset:auto;order:-2;width:100%;height:auto;object-fit:contain;flex:none}
+.photo::before{margin-top:6px;flex:none}.photo .board{margin:8px auto}
+.photo #clock{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:center;align-items:baseline;gap:6px;white-space:nowrap;background:none;border:0;padding:6px 4px;font:700 clamp(.72rem,3.3vw,1.05rem)/1.6 Amiri,serif;color:#fff;text-shadow:0 0 3px #000,0 1px 4px #000,0 0 10px #000}
+.photo #clock b{font-size:1.15em;margin:0;color:#ffe39a;letter-spacing:.5px}.photo #clock span::before,.photo #clock em::before{content:"۞";color:#ffd978;margin-inline-end:6px}.photo #clock em{display:inline;font-style:italic;color:#ffe39a;line-height:inherit}
+/* photo fills the whole panel again; one-line clock on top */
+.hero .photo .main{position:absolute;inset:0;order:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.photo::before{margin-top:52px}.photo .board{margin:8px auto 10px}
+.photo #clock{top:8px;align-items:center;gap:5px;font:700 clamp(.55rem,2.45vw,1rem)/2 Cinzel,Amiri,serif;letter-spacing:.2px;text-shadow:0 0 2px #04180f,0 1px 2px #04180f,0 0 8px #04180f,0 0 14px #04180f}
+.photo #clock::after{content:"";position:absolute;left:12%;right:12%;bottom:-2px;height:2px;background:linear-gradient(90deg,transparent,#ffd978,transparent)}
+.photo #clock b{font-size:1.15em}.photo #clock em{font-style:normal}.photo #clock span::before,.photo #clock em::before{content:"✦";margin-inline-end:5px}
+.up{display:grid;gap:6px;align-content:start}.up img,.up video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid var(--gold);background:#000}.visits{text-align:center;margin:18px 0 10px;font-weight:600}
+.pick{position:relative;justify-items:center;text-align:center;gap:6px;padding:22px 14px;border:2px dashed var(--gold);border-radius:18px;background:linear-gradient(135deg,#0f6b4f,#07291f);color:#fff;cursor:pointer}.pick b{font-size:2.4rem;line-height:1.2}.pick span{font-weight:600;font-size:1rem;background:linear-gradient(135deg,#f0d894,#c29b4a);color:#07291f;border-radius:30px;padding:8px 20px}.pick small{color:#f0d894}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#uprev:empty{display:none}#uprev>*{width:min(220px,100%);margin:0 auto}#upl{grid-template-columns:1fr 1fr}
+#upl .ph,#uprev .ph{height:220px;min-height:0;margin:0 auto 6px;background-size:cover;background-position:center;cursor:pointer}#upl .arch-v,#uprev .arch-v{display:block;width:100%;height:220px;object-fit:cover;border:3px solid var(--gold);border-radius:999px 999px 10px 10px;background:#000}
+@media(min-width:900px){#upl{grid-template-columns:repeat(4,1fr)}}
+/* uploads: whole photo, large, not cropped */
+#upl{grid-template-columns:1fr}#uprev>*{width:100%}
+#upl .ph,#uprev .ph{width:100%;height:min(120vw,520px);padding:0;border-radius:14px;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#07291f;box-shadow:none}
+#upl .arch-v,#uprev .arch-v{height:auto;max-height:520px;object-fit:contain;border-radius:14px}
+@media(min-width:900px){#upl{grid-template-columns:1fr 1fr}}
+header #dtop{position:relative}header #dtop::after{content:attr(data-count);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px;font:600 .62rem/1.4 Poppins,sans-serif;white-space:nowrap;color:#ffd978}
+#login{width:min(330px,92vw);text-align:center}#login form{grid-template-columns:1fr;margin:0}#login h3{color:#ffd978}#login input{text-align:center;font-size:1.2rem}#nums{display:grid;gap:4px;text-align:center;margin-top:12px}#nums a{color:inherit}
+header #dtop::after{content:none}#ucount{flex:none;margin-inline-start:auto;border:1px solid var(--gold);border-radius:8px;padding:3px 6px;font:600 .72rem/1.6 Poppins,sans-serif;color:#ffd978;white-space:nowrap}header #dtop{margin-inline-start:0!important}
+@media(max-width:480px){header .logo{max-width:86px;font-size:.68rem}header .logo img{width:28px}}
+#choose{width:min(320px,92vw);text-align:center}#choose button{display:block;width:100%;margin-top:14px}#choose .qx{width:auto;margin:0;margin-inline-start:auto;padding:6px 14px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div id="load" aria-hidden="true"><b></b></div>
@@ -193,7 +220,7 @@ header #live{margin-inline-start:auto;padding:5px 9px;flex:none}header #dtop{mar
 <button id="lang" type="button">اردو</button>
 <button id="hsearch" type="button" aria-label="Search">🔍</button>
 <button id="ham" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#teachers">Teachers</a><a href="#courses">Courses</a><a href="#prayer">Prayer Timings</a><a href="#masjid">Masjid</a><a href="#students">Students</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a><a href="#tilawat">Tilawat</a><a href="#events">Events</a><a href="#notices">Notices</a><a href="#admission">Admission</a><a href="#donation">Donation</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#teachers">Teachers</a><a href="#courses">Courses</a><a href="#prayer">Prayer Timings</a><a href="#masjid">Masjid</a><a href="#students">Students</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#knowledge">Knowledge</a><a href="#library">Library</a><a href="#tilawat">Tilawat</a><a href="#events">Events</a><a href="#notices">Notices</a><a href="#admission">Admission</a><a href="#donation">Donation</a><a href="#uploads">Uploads</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
 <form id="search" role="search"><input type="search" placeholder="Search this website" aria-label="Search this website"><button>Search</button></form>
@@ -259,6 +286,7 @@ header #live{margin-inline-start:auto;padding:5px 9px;flex:none}header #dtop{mar
 
 <button class="full">Continue to payment</button><div class="full msg" role="status"></div></form></dialog></section>
 <section id="giving"><h2>Zakat, Sadaqah and Monthly Giving</h2><div class="grid"><div class="card"><h3>Zakat and Sadaqah</h3><p>Please ask the office or a scholar how your Zakat will be used.</p></div><div class="card"><h3>Monthly donation</h3><p>[Monthly support details]</p></div><div class="card"><h3>Receipts</h3><p>Ask the office for a receipt and your donation record.</p></div></div></section>
+<section id="uploads"><h2>Community Gallery</h2><form id="upf"><label class="full pick"><b aria-hidden="true">📷</b><span>Choose photo or video</span><small>JPG, PNG, MP4 (up to 20 MB)</small><input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label><div class="full" id="uprev"></div><button class="full">Upload</button><p class="full msg" role="status"></p></form><div class="vgrid" id="upl"></div><p class="visits"><span>Website visits</span>: <b id="vc">—</b></p><div class="row"><button type="button" id="adm-btn" class="line">Admin</button></div></section>
 <section class="alt" id="contact"><h2>Contact</h2><div class="grid" style="max-width:700px;margin-inline:auto">
 <div class="card"><h3 data-c="name">Jamia Ghousia Taleem-ul-Quran Sathra</h3><p data-c="address">[Full address]</p><p data-c="phone">[Contact number]</p><p data-c="email">[Email address]</p><div class="row"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a><button id="wa">WhatsApp us</button></div><p class="msg" id="wamsg" role="status"></p></div></div>
 <form id="msgf"><label>Your name<input name="Name" required></label><label>Phone or email<input name="Contact" required></label><label class="full">Message<textarea name="Message" required></textarea></label><button class="full">Send message</button><div class="full msg" role="status"></div></form></section>
@@ -294,7 +322,7 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const make=(a,f)=>a.map(f).join('');
 $$('[data-c]').forEach(e=>e.textContent=C[e.dataset.c]);
 $('#yr').textContent=new Date().getFullYear();
-const tick=()=>{const d=new Date(),ur=document.documentElement.lang==='ur',z={timeZone:'Asia/Kolkata'};$('#clock b').textContent=d.toLocaleTimeString('en-IN',{...z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).toUpperCase();$('#clock span').textContent=d.toLocaleDateString(ur?'ur-PK':'en-IN',{...z,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const tick=()=>{const d=new Date(),ur=document.documentElement.lang==='ur',z={timeZone:'Asia/Kolkata'};$('#clock b').textContent=d.toLocaleTimeString('en-IN',{...z,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).toUpperCase();$('#clock span').textContent=d.toLocaleDateString(ur?'ur-PK':'en-IN',{...z,weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const h={};new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{...z,day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(d-864e5)).forEach(p=>h[p.type]=p.value);
 const names=ur?['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاول','جمادی الثانی','رجب','شعبان','رمضان','شوال','ذوالقعدہ','ذوالحجہ']:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
 let hi=$('#clock em');if(!hi){hi=document.createElement('em');$('#clock').append(hi)}
@@ -406,6 +434,7 @@ Object.assign(U,{"Library": "کتب خانہ", "Tilawat": "تلاوت", "Quran T
 Object.assign(U,{'Books':'کتابیں','Read online':'آن لائن پڑھیں','Download':'ڈاؤن لوڈ','Download is not available for this book yet.':'اس کتاب کا ڈاؤن لوڈ ابھی دستیاب نہیں۔'});
 U['Books Library']='کتب خانہ';
 U['← Back']='واپس';
+Object.assign(U,{'Choose photo or video':'تصویر یا ویڈیو منتخب کریں','Choose a photo or video up to 20 MB.':'20 MB تک تصویر یا ویڈیو منتخب کریں۔','Saved on this phone only. Others cannot see it yet.':'صرف اسی فون میں محفوظ ہوئی۔ دوسرے ابھی نہیں دیکھ سکتے۔'});
 let L='en';
 function tr(t){if(U[t])return U[t];if(t.endsWith(' photo')&&U[t.slice(0,-6)])return U[t.slice(0,-6)]+' کی تصویر';
 return t.replace(/^Your (application|message) was sent\./,'کامیابی سے بھیج دیا گیا۔').replace('Reference number:','حوالہ نمبر:').replace(/^Your (application|message) could not be sent.*/,'بھیجا نہیں جا سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔')}
@@ -493,7 +522,7 @@ else{const h=document.createElement('h3');h.textContent=e.closest('#list article
 q('.count').textContent=(i+1)+' / '+list.length;box.scrollTo(0,0);zoom(1);paint(v)};
 const go=d=>{i=(i+d+list.length)%list.length;show();img.animate&&img.animate([{transform:'translateX('+d*40+'px)',opacity:.3},{transform:'none',opacity:1}],250)};
 $$('.gal').forEach(b=>b.onclick=null);
-document.addEventListener('click',e=>{const t=e.target.closest('#team .ph,#shots .gal,#list .ph');if(!t)return;const g=t.closest('#team,#shots,#list');list=[...g.querySelectorAll('.ph')];i=list.indexOf(t.classList.contains('gal')?t.querySelector('.ph'):t);show();v.showModal()});
+document.addEventListener('click',e=>{const t=e.target.closest('#team .ph,#shots .gal,#list .ph,#upl .ph');if(!t)return;const g=t.closest('#team,#shots,#list,#upl');list=[...g.querySelectorAll('.ph')];i=list.indexOf(t.classList.contains('gal')?t.querySelector('.ph'):t);show();v.showModal()});
 v.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='x')v.close();if(a==='in')zoom(z+.5);if(a==='out')zoom(z-.5);if(a==='next')go(1);if(a==='prev')go(-1)});
 box.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
 box.addEventListener('pointerup',e=>{if(sx===null||z>1)return;const dx=e.clientX-sx;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.clientY-sy))go(dx<0?1:-1);sx=null});
@@ -574,6 +603,146 @@ setTimeout(()=>{if(!document.querySelector('dialog[open]'))open_()},6300);
 const top=document.createElement('button');top.type='button';top.id='totop';top.textContent='↑';top.setAttribute('aria-label','Back to top');top.hidden=true;document.body.append(top);
 top.onclick=()=>scrollTo({top:0,behavior:'smooth'});addEventListener('scroll',()=>top.hidden=scrollY<500,{passive:true});
 })();
+</script>
+<script>
+// time and date on the photo; the whole mosque stays visible
+(()=>{const ph=$('.photo'),m=ph.querySelector('.main');ph.prepend($('#clock'));
+ph.style.background='linear-gradient(#04180fb3,#04180fd9),url("'+m.src+'") center/cover';})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== Supabase: paste your Project URL and anon public key (never the service_role key) =====
+const SB_URL='';
+const SB_KEY='';
+Object.assign(U,{Uploads:'اپلوڈز','Community Gallery':'عوامی گیلری','Photo or video (up to 20 MB)':'تصویر یا ویڈیو (20 MB تک)',Upload:'اپلوڈ کریں','Website visits':'ویب سائٹ وزٹ',Admin:'ایڈمن',Approve:'منظور کریں',Delete:'حذف کریں','Uploading…':'اپلوڈ ہو رہا ہے…','Uploaded. It will show after the admin approves it.':'اپلوڈ ہو گیا۔ ایڈمن کی منظوری کے بعد نظر آئے گا۔','Upload failed. Please try again.':'اپلوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔','Uploads are not connected yet.':'اپلوڈ ابھی فعال نہیں۔'});
+(async()=>{const form=$('#upf'),msg=form.querySelector('.msg'),list=$('#upl'),ab=$('#adm-btn'),say=t=>{msg.textContent=t;paint(msg)};
+const tile=(url,video)=>{const el=document.createElement(video?'video':'div');if(video){el.src=url;el.controls=true;el.preload='metadata';el.playsInline=true;el.className='arch-v'}else{el.className='ph face';el.style.backgroundImage='url("'+url+'")';el.setAttribute('role','img');el.setAttribute('aria-label','Uploaded photo')}return el};
+const pick=form.querySelector('input'),prev=$('#uprev');let ready=null;
+pick.onchange=()=>{const f=pick.files[0];prev.replaceChildren();ready=null;say('');if(!f)return;if(f.size>20971520||!/^(image|video)\//.test(f.type))return say('Choose a photo or video up to 20 MB.');
+const video=f.type.startsWith('video'),r=new FileReader();r.onload=()=>{if(video){ready={video,url:URL.createObjectURL(f)};prev.append(tile(ready.url,true));return}
+const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ready={video,url:c.toDataURL('image/jpeg',.9)};prev.append(tile(ready.url,false))};im.src=r.result};r.readAsDataURL(f)};
+if(!SB_URL||!SB_KEY||!window.supabase){ab.hidden=true;
+let mine=[];try{mine=JSON.parse(localStorage.getItem('uploads'))||[]}catch{}
+const keep=()=>{try{localStorage.setItem('uploads',JSON.stringify(mine.filter(x=>!x.video)))}catch{}};
+const draw=()=>{list.replaceChildren();mine.forEach((x,i)=>{const box=document.createElement('div'),b=document.createElement('button');box.className='up';b.type='button';b.textContent='Remove';b.onclick=()=>{mine.splice(i,1);keep();draw()};box.append(tile(x.url,x.video),b);list.append(box)});paint(list)};
+form.onsubmit=e=>{e.preventDefault();if(!ready)return say('Choose a photo or video up to 20 MB.');mine.unshift(ready);keep();draw();ready=null;form.reset();prev.replaceChildren();say('Saved on this phone only. Others cannot see it yet.')};
+draw();return}
+const db=supabase.createClient(SB_URL,SB_KEY);window.sb=db;let admin=false;
+const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b};
+const load=async()=>{const{data,error}=await db.from('media').select().order('id',{ascending:false}).limit(60);if(error)return;list.replaceChildren();
+data.forEach(r=>{const box=document.createElement('div');box.className='up';box.append(tile(db.storage.from('media').getPublicUrl(r.path).data.publicUrl,r.kind==='video'));
+if(admin){if(!r.approved)box.append(btn('Approve',async()=>{await db.from('media').update({approved:true}).eq('id',r.id);load()}));
+box.append(btn('Delete',async e=>{if(e.target.dataset.sure){const{error}=await db.storage.from('media').remove([r.path]);if(!error)await db.from('media').delete().eq('id',r.id);load()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to delete'}}))}
+list.append(box)});paint(list)};
+form.onsubmit=async e=>{e.preventDefault();const f=form.querySelector('input').files[0];if(!f)return;say('Uploading…');
+const path='public/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+f.type.split('/')[1];
+let{error}=f.size>20971520?{error:1}:await db.storage.from('media').upload(path,f);
+if(!error)({error}=await db.from('media').insert({path,kind:f.type.startsWith('video')?'video':'image'}));
+if(error)return say('Upload failed. Please try again.');form.reset();prev.replaceChildren();say('Uploaded. Everyone can see it now.');load()};
+const dlg=document.createElement('dialog');dlg.innerHTML='<form><label><span>Admin email</span><input type="email" required></label><label><span>Password</span><input type="password" required></label><button>Log in</button><button type="button">Close</button><p class="msg" role="status"></p></form>';document.body.append(dlg);
+const lf=dlg.querySelector('form'),[em,pw]=lf.querySelectorAll('input');lf.querySelector('[type=button]').onclick=()=>dlg.close();
+lf.onsubmit=async e=>{e.preventDefault();const{error}=await db.auth.signInWithPassword({email:em.value,password:pw.value});pw.value='';if(error){lf.querySelector('p').textContent='Login failed';return}dlg.close();check()};
+const check=async()=>{const{data}=await db.auth.getSession();admin=false;if(data.session){const r=await db.rpc('is_admin');admin=r.data===true}ab.textContent=admin?'Log out':'Admin';window.onAdmin&&window.onAdmin(admin);load()};
+ab.onclick=async()=>{if(admin){await db.auth.signOut();check()}else dlg.showModal()};
+check();
+let add=true;try{const d=new Date().toDateString();add=localStorage.getItem('visit')!==d;localStorage.setItem('visit',d)}catch{}
+const{data:n}=await db.rpc('visit',{add});if(n!=null)$('#vc').textContent=n})();
+</script>
+<script>
+// Phone-number login and visitor badge
+Object.assign(U,{'Welcome':'خوش آمدید','Your mobile number':'آپ کا موبائل نمبر','Only the admin can see your number.':'آپ کا نمبر صرف ایڈمن دیکھ سکتا ہے۔','Log in':'لاگ اِن','Skip':'ابھی نہیں','Phone numbers':'فون نمبر','Uploaded. Everyone can see it now.':'اپلوڈ ہو گیا۔ اب سب دیکھ سکتے ہیں۔'});
+(()=>{const top=$('#dtop'),vc=$('#vc'),badge=()=>top.dataset.count='👁 '+vc.textContent;new MutationObserver(badge).observe(vc,{childList:true});badge();
+let done=false;try{done=!!localStorage.getItem('phone')||!!sessionStorage.getItem('skipped')}catch{}
+if(!done){const d=document.createElement('dialog');d.id='login';d.innerHTML='<form><h3>Welcome</h3><label><span>Your mobile number</span><input type="tel" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"></label><small>Only the admin can see your number.</small><button>Log in</button><button type="button" class="line">Skip</button></form>';document.body.append(d);
+const close=()=>{d.close();setTimeout(()=>{if(!document.querySelector('dialog[open]'))top.click()},5000)};
+d.querySelector('form').onsubmit=async e=>{e.preventDefault();const phone=d.querySelector('input').value;try{localStorage.setItem('phone',phone)}catch{}close();if(window.sb){await window.sb.from('visitors').insert({phone});window.countLogins&&window.countLogins()}};
+d.querySelector('[type=button]').onclick=()=>{try{sessionStorage.setItem('skipped','1')}catch{}close()};
+setTimeout(()=>{d.showModal();paint(d)},1500)}
+const nb=document.createElement('button'),out=document.createElement('div');nb.type='button';nb.textContent='Phone numbers';nb.hidden=true;out.id='nums';$('#adm-btn').after(nb);nb.parentElement.after(out);
+window.onAdmin=a=>{nb.hidden=!a;if(!a)out.replaceChildren()};
+nb.onclick=async()=>{const{data,count}=await window.sb.from('visitors').select('phone',{count:'exact'}).order('created_at',{ascending:false}).limit(500);out.replaceChildren();const h=document.createElement('p');h.textContent='Total: '+(count??0);out.append(h);(data||[]).forEach(r=>{const x=document.createElement('a');x.href='tel:'+r.phone;x.textContent=r.phone;out.append(x)})};
+})();
+</script>
+<script>
+// Small box beside Donate: how many numbers have logged in (same for everyone)
+(()=>{const box=document.createElement('span');box.id='ucount';box.setAttribute('aria-label','Users logged in');box.textContent='👥 —';$('#dtop').before(box);
+if(!window.sb)return;
+window.countLogins=async()=>{const{data}=await window.sb.rpc('login_count');if(data!=null)box.textContent='👥 '+data};
+(async()=>{let p;try{p=localStorage.getItem('phone')}catch{}if(p)await window.sb.from('visitors').insert({phone:p});window.countLogins()})();
+setInterval(window.countLogins,30000)})();
+</script>
+<script>
+// Donate button: choose Masjid or Madarsa, then the QR code opens
+(()=>{const d=document.createElement('dialog');d.id='choose';d.innerHTML='<button type="button" class="qx" aria-label="Close">✕</button><button type="button" data-k="Masjid">Donate for Masjid</button><button type="button" data-k="Madarsa">Donate for Madarsa</button>';document.body.append(d);
+d.querySelector('.qx').onclick=()=>d.close();
+d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d.close();document.querySelector('[data-don="'+b.dataset.k+'"]').click()});
+$('#dtop').onclick=()=>{d.showModal();paint(d)}})();
+</script>
+<script>
+// Card / UPI / Net banking: shown only when donate.php is uploaded and set up on PHP hosting
+fetch('donate.php?ping=1').then(r=>r.text()).then(t=>{if(t.trim()!=='ok')return;const a=document.createElement('a');a.className='btn';a.textContent='Pay online (Card / UPI / Net banking)';$('#qrbox').append(a);
+new MutationObserver(()=>a.href='donate.php?for='+($('#qrbox .qfor').textContent||'Masjid')).observe($('#qrbox .qfor'),{childList:true});a.href='donate.php'}).catch(()=>{});
+</script>
+<!-- DATABASE SETUP (SQL). The browser does NOT run this.
+     Copy the text between the next two tags into Supabase > SQL Editor > Run (only once). -->
+<script type="text/plain" id="sql-setup">
+-- Run once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- 1) Change the email on the next marked line to the admin's email.
+
+create table public.admins (email text primary key);
+alter table public.admins enable row level security;
+insert into public.admins values ('fq674701@gmail.com');   -- ADMIN EMAIL
+
+create function public.is_admin() returns boolean
+language sql security definer set search_path = '' as
+$$ select exists (select 1 from public.admins where email = auth.jwt() ->> 'email') $$;
+
+create table public.media (
+  id bigint generated always as identity primary key,
+  path text not null unique,
+  kind text not null check (kind in ('image','video')),
+  approved boolean not null default true,    -- visible to everyone at once
+  created_at timestamptz not null default now()
+);
+alter table public.media enable row level security;
+create policy "see approved" on public.media for select using (approved or public.is_admin());
+create policy "anyone uploads" on public.media for insert
+  with check (path ~ '^public/[A-Za-z0-9._-]+$');
+create policy "admin approves" on public.media for update using (public.is_admin());
+create policy "admin deletes" on public.media for delete using (public.is_admin());
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 20971520,
+        array['image/jpeg','image/png','image/webp','video/mp4','video/webm']);
+create policy "media upload" on storage.objects for insert
+  with check (bucket_id = 'media' and name like 'public/%');
+create policy "media admin read" on storage.objects for select
+  using (bucket_id = 'media' and public.is_admin());
+create policy "media admin delete" on storage.objects for delete
+  using (bucket_id = 'media' and public.is_admin());
+
+create table public.counter (id int primary key, n bigint not null);
+alter table public.counter enable row level security;
+insert into public.counter values (1, 0);
+
+create function public.visit(add boolean) returns bigint
+language sql security definer set search_path = '' as
+$$ update public.counter set n = n + (case when add then 1 else 0 end) where id = 1 returning n $$;
+
+-- Visitor phone numbers: anyone can add one, only the admin can read them
+create table public.visitors (
+  phone text primary key check (phone ~ '^[0-9]{10}$'),
+  created_at timestamptz not null default now()
+);
+alter table public.visitors enable row level security;
+create policy "anyone adds phone" on public.visitors for insert with check (true);
+create policy "admin reads phones" on public.visitors for select using (public.is_admin());
+create policy "admin removes phones" on public.visitors for delete using (public.is_admin());
+
+-- Public login count (shows only the number, never the phone numbers)
+create function public.login_count() returns bigint
+language sql security definer set search_path = '' as
+$$ select count(*) from public.visitors $$;
 </script>
 </body>
 </html>
